@@ -1,0 +1,28 @@
+# SwiftPM & Xcode build outputs
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# User screenplays, recovery files & local archives
+*.1564
+*.recovery
+*.zip
+
+# Packaged binaries & disk images
+*.app
+*.dmg
+*.sha256
+dist/
+
+# Environment files
+.env
+.env.*
