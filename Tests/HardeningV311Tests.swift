@@ -315,4 +315,55 @@ final class HardeningV311Tests: XCTestCase {
         XCTAssertTrue(navWS.navigatorView.isHidden)
         XCTAssertTrue(navWS.window?.firstResponder === navWS.textView)
     }
+
+    // MARK: - Clean ~/Documents Policy (Zero Eager Folder Creation)
+
+    func testCleanDocumentsPolicyNeverDefaultsToOrCreatesFoldersInDocuments() throws {
+        _ = NSApplication.shared
+        let fm = FileManager.default
+        let docsRoot = (fm.urls(for: .documentDirectory, in: .userDomainMask).first
+            ?? fm.homeDirectoryForCurrentUser.appendingPathComponent("Documents", isDirectory: true))
+            .standardizedFileURL
+
+        let forbiddenStudioDir = docsRoot.appendingPathComponent("1564 Studio", isDirectory: true)
+        let forbiddenBackupsDir = docsRoot.appendingPathComponent("1564 Studio Backups", isDirectory: true)
+        let studioExistedBefore = fm.fileExists(atPath: forbiddenStudioDir.path)
+        let backupsExistedBefore = fm.fileExists(atPath: forbiddenBackupsDir.path)
+
+        // All internal app default directories must live strictly under ~/Library/Application Support/1564 Studio/.
+        let internalDefaults: [URL] = [
+            AutosaveCoordinator.defaultUntitledRecoveryDirectory,
+            TemplateStore.defaultDirectoryURL,
+            RollingBackupCoordinator.defaultApplicationSupportRootDirectory
+        ]
+        for dir in internalDefaults {
+            let path = dir.standardizedFileURL.path
+            XCTAssertTrue(path.contains("/Library/Application Support/1564 Studio/"), "Expected Application Support path, got: \(path)")
+            XCTAssertFalse(path.hasPrefix(docsRoot.path + "/"), "Internal default directory must never live inside ~/Documents: \(path)")
+        }
+
+        // Initializing core stores and coordinators must NOT create folders in ~/Documents.
+        let suiteName = "studio.1564.test.cleandocs.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+
+        let recentStore = RecentDocumentsStore(defaults: defaults, postNotifications: false)
+        let controller = StudioDocumentController(recentStore: recentStore)
+        _ = controller.recentStore.recentURLs()
+
+        let templateStore = TemplateStore()
+        _ = templateStore.loadAll()
+
+        _ = AutosaveCoordinator.discoverUntitledRecoveries()
+
+        let backupCoordinator = RollingBackupCoordinator(projectName: "CleanDocsCheck", enabled: false)
+        XCTAssertNil(backupCoordinator.latestBackupURL())
+
+        if !studioExistedBefore {
+            XCTAssertFalse(fm.fileExists(atPath: forbiddenStudioDir.path), "Must not create ~/Documents/1564 Studio")
+        }
+        if !backupsExistedBefore {
+            XCTAssertFalse(fm.fileExists(atPath: forbiddenBackupsDir.path), "Must not create ~/Documents/1564 Studio Backups")
+        }
+    }
 }

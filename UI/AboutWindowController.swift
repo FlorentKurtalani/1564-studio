@@ -287,7 +287,7 @@ public final class AboutWindowController: NSWindowController, NSWindowDelegate {
         if let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String, !short.isEmpty {
             return short
         }
-        return "3.1.0"
+        return "3.1.1"
     }
 
     private func rebuildContent(in window: NSWindow) {

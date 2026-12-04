@@ -20,7 +20,7 @@ public enum UpdateChecker {
            !version.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             return cleanVersionString(version)
         }
-        return "3.1.0"
+        return "3.1.1"
     }
 
     public static func cleanVersionString(_ raw: String) -> String {
