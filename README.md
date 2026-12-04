@@ -1,8 +1,8 @@
 # 1564 Studio
 
-**1564 Studio** is a 100% local-only, native macOS screenwriting and dramatic writing studio built with **Swift** and **AppKit** for Apple Silicon.
+**1564 Studio** is a 100% local-only, native macOS screenwriting and dramatic writing studio built with **Swift** and **AppKit** for **Apple Silicon (M-series)**.
 
-## Download for Mac (Apple Silicon M1–M5, macOS 13+)
+## Download for Mac — Apple Silicon (M-series), macOS 13+
 
 **[Download Latest Release (`1564-Studio-3.1.1-macOS-arm64.dmg`)](https://github.com/FlorentKurtalani/1564-studio/releases/latest)**
 
@@ -26,6 +26,26 @@ xattr -cr "/Applications/1564 Studio.app"
 xattr -cr "/Applications/1564 Studio.app"
 ```
 
+## System Requirements (Minimum & Recommended)
+
+| Requirement | Minimum | Recommended |
+| --- | --- | --- |
+| **Chip** | Apple Silicon (M-series / `arm64`) *(Intel Macs not supported in this build)* | Apple Silicon (M-series / `arm64`) |
+| **OS** | `macOS 13.0 (Ventura)` or later | Latest macOS |
+| **RAM** | `8 GB` | `16 GB+` *(long 100+ page screenplays & multi-window sessions)* |
+| **Storage** | `50 MB` | `200 MB+` *(local rolling backups & PDF/FDX exports)* |
+| **Internet** | Not required *(100% offline & local)* | Optional only for manual update checks |
+
+### Kërkesat e Sistemit (Shqip)
+
+| Kërkesa | Minimale | E Rekomanduar |
+| --- | --- | --- |
+| **Procesori** | Apple Silicon (seria M / `arm64`) *(Mac-ët me Intel nuk mbështeten në këtë version)* | Apple Silicon (seria M / `arm64`) |
+| **Sistemi Operativ** | `macOS 13.0 (Ventura)` ose më i ri | Versioni më i fundit i macOS |
+| **RAM** | `8 GB` | `16 GB+` *(skenarë 100+ faqesh & dritare të shumta)* |
+| **Hapësira** | `50 MB` | `200 MB+` *(kopje rezervë lokale & eksporte PDF/FDX)* |
+| **Interneti** | Nuk kërkohet *(100% offline & lokal)* | Opsional vetëm për kontroll manual të përditësimeve |
+
 ## Key Features
 
 - **100% Offline & Local-Only:** Zero accounts, zero telemetry, zero cloud lock-in, and zero background network activity. Your manuscripts stay strictly on your Mac in an open UTF-8 JSON `.1564` document format.
@@ -36,7 +56,7 @@ xattr -cr "/Applications/1564 Studio.app"
 
 ## Build from Source
 
-Requires macOS 13.0+ (Apple Silicon) and Xcode / Swift 5.10+.
+Requires macOS 13.0+ (Apple Silicon M-series) and Xcode / Swift 5.10+.
 
 ```bash
 # Run the full test suite
